@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Browser Chat</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>💬 Browser-Based Chat</h1>
+      <div class="status">
+        <span id="roomName">#general</span>
+        <span id="userCount">0 online</span>
+      </div>
+    </header>
+
+    <section class="join">
+      <input id="username" type="text" placeholder="Enter username" maxlength="20"/>
+      <input id="room" type="text" placeholder="Room (default: general)" maxlength="20"/>
+      <button id="joinBtn">Join Chat</button>
+    </section>
+
+    <section class="chat hidden" id="chatSection">
+      <div id="messages" class="messages"></div>
+      <div id="typing" class="typing"></div>
+      <form id="msgForm" autocomplete="off">
+        <input id="msgInput" type="text" placeholder="Type a message..." maxlength="500"/>
+        <button type="submit">Send</button>
+      </form>
+    </section>
+
+    <footer class="footer">
+      <span>Built with Socket.IO</span>
+    </footer>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js" type="module"></script>
+</body>
+</html>
